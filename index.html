@@ -1,0 +1,2530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#263e34">
+
+<title>Ofelia | Una pequeña aventura</title>
+
+<style>
+:root{
+  --forest:#263e34;
+  --forest2:#385b49;
+  --leaf:#72956c;
+  --cream:#fff8ed;
+  --pink:#e9b5c1;
+  --pink2:#f8dfe5;
+  --gold:#f0d18c;
+  --ink:#34443a;
+  --muted:#718075;
+  --shadow:0 18px 50px rgba(27,52,40,.16);
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--ink);
+  background:var(--forest);
+  overflow-x:hidden;
+}
+
+button{font:inherit;cursor:pointer}
+
+button:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:4px;
+}
+
+#app{
+  min-height:100vh;
+  position:relative;
+  isolation:isolate;
+}
+
+.glow{
+  position:fixed;
+  width:360px;
+  height:360px;
+  border-radius:50%;
+  filter:blur(90px);
+  opacity:.15;
+  pointer-events:none;
+  z-index:-1;
+}
+
+.glow.a{
+  background:#e9b5c1;
+  left:-140px;
+  top:-130px;
+}
+
+.glow.b{
+  background:#b9a9d5;
+  right:-140px;
+  bottom:-130px;
+}
+
+.screen{
+  display:none;
+  min-height:100vh;
+  position:relative;
+}
+
+.screen.active{
+  display:flex;
+  animation:fadeIn .5s ease both;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+h1,h2,h3{
+  font-family:Georgia,"Times New Roman",serif;
+}
+
+/* BIENVENIDA */
+
+#welcome{
+  align-items:center;
+  justify-content:center;
+  padding:34px 18px;
+  background:
+    radial-gradient(ellipse at 50% 20%,#496c55 0%,transparent 55%),
+    linear-gradient(145deg,#20382e,#385844);
+  color:var(--cream);
+  overflow:hidden;
+}
+
+.welcome-card{
+  width:min(100%,720px);
+  text-align:center;
+  position:relative;
+  z-index:2;
+  padding:20px 12px;
+}
+
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  color:var(--gold);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:3px;
+}
+
+.kicker:before,
+.kicker:after{
+  content:"";
+  height:1px;
+  width:28px;
+  background:var(--gold);
+}
+
+.cast{
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  gap:20px;
+  margin:30px 0 23px;
+}
+
+.cast-item{
+  width:92px;
+  height:92px;
+  border:1px solid #ffffff30;
+  background:#ffffff12;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:52px;
+  animation:bob 3s ease-in-out infinite;
+}
+
+.cast-item:nth-child(2){animation-delay:.35s}
+.cast-item:nth-child(3){animation-delay:.7s}
+
+@keyframes bob{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+
+.greeting{
+  color:var(--pink);
+  font-weight:700;
+  font-size:16px;
+  margin:0 0 12px;
+}
+
+.welcome-card h1{
+  font-size:clamp(38px,7vw,65px);
+  line-height:1.1;
+  margin:0 auto 18px;
+}
+
+.welcome-card h1 span{
+  display:block;
+  color:var(--gold);
+}
+
+.welcome-copy{
+  max-width:520px;
+  margin:auto;
+  color:#fff8edc9;
+  font-size:15px;
+  line-height:1.8;
+}
+
+.snoopy-note{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  text-align:left;
+  width:min(100%,420px);
+  margin:26px auto;
+  padding:14px 18px;
+  border:1px solid #ffffff26;
+  background:#ffffff12;
+  border-radius:16px;
+}
+
+.snoopy-note .paw{font-size:34px}
+
+.snoopy-note strong{
+  font-size:14px;
+  color:var(--gold);
+}
+
+.snoopy-note p{
+  margin:4px 0 0;
+  color:#ffffffc9;
+  font-size:12px;
+  line-height:1.5;
+}
+
+.primary{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  border:0;
+  border-radius:40px;
+  padding:14px 24px;
+  background:var(--pink);
+  color:#49353b;
+  font-weight:700;
+  font-size:14px;
+  box-shadow:0 9px 24px #0002;
+  transition:transform .2s,background .2s;
+}
+
+.primary:hover{
+  transform:translateY(-3px);
+  background:#f3c5cf;
+}
+
+.primary span{font-size:20px}
+
+.secondary{
+  border:1px solid #d9dfd4;
+  background:#fff;
+  color:var(--forest);
+  border-radius:30px;
+  padding:11px 18px;
+  font-weight:700;
+  font-size:12px;
+}
+
+.footnote{
+  margin:24px 0 0;
+  color:#ffffff78;
+  font-size:11px;
+}
+
+.deco{
+  position:absolute;
+  color:#ffffff19;
+  pointer-events:none;
+}
+
+.d1{font-size:90px;left:8%;top:12%}
+.d2{font-size:70px;right:8%;bottom:10%}
+.d3{font-size:42px;right:15%;top:16%}
+
+/* MAPA */
+
+#forest{
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  padding:0 22px 34px;
+  background:linear-gradient(180deg,#fffaf1,#f4f0e4);
+}
+
+#forest.active{display:flex}
+
+.header{
+  width:min(100%,1160px);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:19px 0;
+  border-bottom:1px solid #e7e4d8;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.brand-icon{font-size:31px}
+
+.brand h2{
+  font-size:18px;
+  color:var(--forest);
+  margin:0;
+}
+
+.brand p{
+  font-size:11px;
+  color:var(--muted);
+  margin:4px 0 0;
+}
+
+.home{
+  width:42px;
+  height:42px;
+  border:0;
+  border-radius:50%;
+  background:#e9eee5;
+  color:var(--forest);
+  font-size:23px;
+}
+
+.intro{
+  text-align:center;
+  max-width:620px;
+  margin:34px auto 22px;
+}
+
+.eyebrow{
+  font-size:10px;
+  letter-spacing:3px;
+  font-weight:700;
+  color:#66876b;
+}
+
+.intro h1{
+  font-size:clamp(30px,5vw,43px);
+  color:var(--forest);
+  margin:9px 0;
+}
+
+.intro p{
+  font-size:13px;
+  line-height:1.7;
+  color:var(--muted);
+  margin:0;
+}
+
+/* MAPA ILUSTRADO */
+
+.map{
+  position:relative;
+  width:min(100%,1060px);
+  height:590px;
+  overflow:hidden;
+  border-radius:26px;
+  background:linear-gradient(
+    #cfe5df 0%,
+    #dcebd5 45%,
+    #a6c28f 46%,
+    #72986d 100%
+  );
+  box-shadow:var(--shadow);
+}
+
+.sun{
+  position:absolute;
+  right:12%;
+  top:9%;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  background:#f5d58f;
+  box-shadow:0 0 35px #f5d58f88;
+}
+
+.cloud{
+  position:absolute;
+  width:90px;
+  height:27px;
+  background:#ffffffa8;
+  border-radius:30px;
+}
+
+.cloud:before,
+.cloud:after{
+  content:"";
+  position:absolute;
+  background:inherit;
+  border-radius:50%;
+}
+
+.cloud:before{
+  width:40px;height:40px;
+  left:13px;top:-17px;
+}
+
+.cloud:after{
+  width:34px;height:34px;
+  right:12px;top:-12px;
+}
+
+.c1{left:14%;top:19%}
+.c2{right:30%;top:31%;transform:scale(.7)}
+
+.hill{
+  position:absolute;
+  border-radius:50%;
+  pointer-events:none;
+}
+
+.hill.back{
+  width:78%;
+  height:160px;
+  left:-18%;
+  bottom:23%;
+  background:#9cbd8d;
+}
+
+.hill.front{
+  width:80%;
+  height:170px;
+  right:-20%;
+  bottom:8%;
+  background:#72986d;
+}
+
+.path{
+  position:absolute;
+  width:46%;
+  height:68%;
+  left:27%;
+  bottom:-44%;
+  border-radius:50%;
+  transform:rotate(-12deg);
+  background:#d9c49e;
+}
+
+.tree{
+  position:absolute;
+  font-size:clamp(48px,7vw,78px);
+  z-index:2;
+  pointer-events:none;
+}
+
+.t1{left:2%;top:28%}
+.t2{right:2%;top:28%}
+.t3{left:16%;bottom:10%}
+.t4{right:16%;bottom:11%}
+.t5{left:46%;bottom:0;font-size:60px}
+
+.friends{
+  position:absolute;
+  z-index:4;
+  left:50%;
+  top:43%;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:flex-end;
+  gap:13px;
+}
+
+.friend{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  animation:bob 3s ease-in-out infinite;
+}
+
+.friend:nth-child(2){animation-delay:.3s}
+.friend:nth-child(3){animation-delay:.6s}
+
+.friend span{font-size:43px}
+
+.friend small{
+  font-size:9px;
+  font-weight:bold;
+  color:var(--forest);
+  background:#ffffffd9;
+  padding:4px 9px;
+  border-radius:20px;
+}
+
+.place{
+  position:absolute;
+  z-index:6;
+  min-width:104px;
+  padding:10px 11px;
+  border:1px solid #ffffffc9;
+  border-radius:15px;
+  background:#fffffff0;
+  box-shadow:0 7px 20px #24442b20;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  transition:transform .2s;
+}
+
+.place:hover{transform:translateY(-6px) scale(1.04)}
+
+.place .icon{font-size:29px}
+
+.place .name{
+  font-size:10px;
+  font-weight:700;
+  color:var(--forest);
+  white-space:nowrap;
+}
+
+.p-cabin{left:8%;top:12%}
+.p-snoopy{right:8%;top:12%}
+.p-garden{left:5%;top:58%}
+.p-games{right:5%;top:58%}
+.p-letters{left:23%;bottom:6%}
+.p-party{right:23%;bottom:6%}
+
+.map-flower{
+  position:absolute;
+  z-index:3;
+  font-size:25px;
+  pointer-events:none;
+}
+
+.f1{left:5%;bottom:7%}
+.f2{right:5%;bottom:8%}
+.f3{right:22%;top:48%}
+
+.map-hint{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  margin:18px auto 0;
+}
+
+.map-hint span{font-size:19px}
+
+/* MODALES */
+
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:20;
+  display:grid;
+  place-items:center;
+  padding:18px;
+  background:#14251dbd;
+  backdrop-filter:blur(6px);
+  opacity:0;
+  visibility:hidden;
+  transition:.25s;
+}
+
+.modal.show{
+  opacity:1;
+  visibility:visible;
+}
+
+.modal-card{
+  position:relative;
+  width:min(100%,560px);
+  max-height:min(88vh,850px);
+  overflow:auto;
+  padding:35px 27px 28px;
+  border-radius:24px;
+  background:var(--cream);
+  text-align:center;
+  box-shadow:var(--shadow);
+  transform:translateY(15px);
+  transition:.25s;
+}
+
+.modal.show .modal-card{transform:translateY(0)}
+
+.close{
+  position:absolute;
+  right:13px;
+  top:12px;
+  width:33px;
+  height:33px;
+  border:0;
+  border-radius:50%;
+  background:#eee8dc;
+  color:var(--forest);
+  font-size:22px;
+}
+
+.modal-icon{
+  font-size:48px;
+  margin-bottom:8px;
+}
+
+.modal-label{
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:2px;
+  color:#66876b;
+}
+
+.modal-card h2{
+  font-size:30px;
+  color:var(--forest);
+  margin:10px 0;
+}
+
+.modal-card p{
+  font-size:13px;
+  line-height:1.8;
+  color:var(--muted);
+}
+
+.modal-actions{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+
+/* DEDICATORIA */
+
+.content-copy{
+  max-width:450px;
+  margin:12px auto 0!important;
+  text-align:left;
+  color:#536356!important;
+  font-size:14px!important;
+  line-height:1.95!important;
+}
+
+.content-copy p{margin:0 0 13px}
+
+.signature{
+  margin-top:18px;
+  color:#69866a;
+  font-family:Georgia,serif;
+  font-style:italic;
+}
+
+/* FLORES */
+
+.flower-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:22px auto 5px;
+  max-width:420px;
+}
+
+.flower-btn{
+  min-height:110px;
+  border:1px solid #e6dfd0;
+  border-radius:17px;
+  background:#fffdf7;
+  color:var(--forest);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  transition:.2s;
+}
+
+.flower-btn:hover{
+  transform:translateY(-4px);
+  background:#fff2f3;
+}
+
+.flower-btn span{font-size:34px}
+
+.flower-btn small{
+  font-size:11px;
+  font-weight:bold;
+}
+
+.flower-message{
+  min-height:56px;
+  max-width:420px;
+  margin:15px auto 0!important;
+  padding:12px;
+  border-radius:13px;
+  background:#f4eee2;
+  color:#566b57!important;
+  font-family:Georgia,serif;
+  font-size:15px!important;
+}
+
+/* CARTAS */
+
+.letter-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;
+  margin:22px auto;
+  max-width:430px;
+}
+
+.letter-btn{
+  padding:15px 10px;
+  border:1px solid #e9dce0;
+  border-radius:15px;
+  background:#fff;
+  color:#594c4e;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.4;
+  transition:.2s;
+}
+
+.letter-btn:hover{
+  background:var(--pink2);
+  transform:translateY(-3px);
+}
+
+.letter-btn svg{
+  display:block;
+  width:35px;
+  height:28px;
+  margin:0 auto 9px;
+}
+
+.letter-body{
+  max-width:430px;
+  margin:20px auto 5px;
+  padding:22px;
+  border-radius:16px;
+  background:#fffdf7;
+  border:1px solid #eee5d6;
+  text-align:left;
+  color:#536356;
+  font-family:Georgia,serif;
+  font-size:15px;
+  line-height:1.85;
+}
+
+.letter-body .back-link{
+  display:block;
+  margin-top:17px;
+  border:0;
+  background:none;
+  color:#67836a;
+  font-family:Arial,sans-serif;
+  font-size:12px;
+  font-weight:bold;
+  text-decoration:underline;
+}
+
+/* SNOOPY */
+
+.story-box{
+  max-width:440px;
+  margin:18px auto 0;
+  padding:20px;
+  border-radius:18px;
+  background:#f4eee2;
+  text-align:left;
+  line-height:1.8;
+  color:#536356;
+  font-size:14px;
+}
+
+.story-box .snoopy-art{
+  font-size:58px;
+  text-align:center;
+  margin-bottom:10px;
+}
+
+/* DESAFÍOS */
+
+.game-menu{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  max-width:440px;
+  margin:22px auto;
+}
+
+.game-card{
+  padding:19px 12px;
+  background:#fffdf7;
+  border:1px solid #e8dfd0;
+  border-radius:17px;
+  transition:.2s;
+  color:var(--forest);
+}
+
+.game-card:hover{
+  transform:translateY(-4px);
+  background:var(--pink2);
+}
+
+.game-card span{
+  display:block;
+  font-size:35px;
+  margin-bottom:9px;
+}
+
+.game-card strong{
+  display:block;
+  font-size:12px;
+}
+
+.game-card small{
+  display:block;
+  margin-top:5px;
+  font-size:10px;
+  color:var(--muted);
+}
+
+.game-area{
+  max-width:440px;
+  margin:20px auto 0;
+}
+
+.game-info{
+  padding:12px;
+  background:#f2eee3;
+  border-radius:13px;
+  font-size:12px;
+  color:#627565;
+  margin-bottom:15px;
+}
+
+.memory-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:9px;
+  margin:15px auto;
+}
+
+.memory-card{
+  height:74px;
+  border:1px solid #e8dce0;
+  background:#fff;
+  border-radius:13px;
+  font-size:29px;
+  transition:.2s;
+}
+
+.memory-card:hover:not(:disabled){
+  background:var(--pink2);
+  transform:scale(1.03);
+}
+
+.memory-card.matched{
+  background:#e3efdf;
+  border-color:#a7c39e;
+}
+
+.quiz-options{
+  display:grid;
+  gap:10px;
+  margin:20px 0;
+}
+
+.quiz-option{
+  border:1px solid #e5dfd3;
+  border-radius:13px;
+  padding:13px;
+  background:#fff;
+  color:var(--forest);
+  font-size:13px;
+  transition:.2s;
+}
+
+.quiz-option:hover{
+  background:var(--pink2);
+}
+
+.quiz-option.correct{
+  background:#dcebd9;
+  border-color:#8cad83;
+}
+
+.quiz-option.wrong{
+  background:#f7e0df;
+  border-color:#dba7a4;
+}
+
+.game-feedback{
+  min-height:42px;
+  padding:10px;
+  border-radius:12px;
+  background:#f2eee3;
+  font-size:13px;
+  color:#536356;
+}
+
+.reaction-zone{
+  position:relative;
+  min-height:180px;
+  display:grid;
+  place-items:center;
+  border-radius:18px;
+  background:#e7efe1;
+  overflow:hidden;
+  margin:15px 0;
+}
+
+.reaction-target{
+  width:80px;
+  height:80px;
+  border:0;
+  border-radius:50%;
+  background:#e9b5c1;
+  font-size:35px;
+  box-shadow:0 5px 20px #0002;
+}
+
+.reaction-target:disabled{
+  opacity:.5;
+}
+
+.game-score{
+  font-weight:bold;
+  color:var(--forest);
+  font-size:13px;
+}
+
+/* FIESTA */
+
+.party-intro{
+  max-width:430px;
+  margin:0 auto;
+}
+
+.cake-stage{
+  position:relative;
+  margin:25px auto 15px;
+  width:240px;
+  height:210px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:center;
+}
+
+.candles{
+  display:flex;
+  justify-content:center;
+  gap:21px;
+  height:70px;
+  align-items:flex-end;
+  z-index:3;
+}
+
+.candle{
+  position:relative;
+  width:12px;
+  height:48px;
+  background:repeating-linear-gradient(
+    135deg,#f1c6cf 0 5px,#fff5e7 5px 10px
+  );
+  border-radius:4px 4px 0 0;
+  cursor:pointer;
+}
+
+.flame{
+  position:absolute;
+  top:-22px;
+  left:2px;
+  width:9px;
+  height:17px;
+  background:#ffbd57;
+  border-radius:50% 50% 40% 40%;
+  box-shadow:0 0 14px #ffbd57;
+  animation:flicker .5s infinite alternate;
+}
+
+@keyframes flicker{
+  from{transform:rotate(-5deg) scale(.95)}
+  to{transform:rotate(5deg) scale(1.08)}
+}
+
+.candle.off .flame{display:none}
+
+.cake-top{
+  width:190px;
+  height:35px;
+  border-radius:50%;
+  background:#f8dfe5;
+  border:3px solid #e6b9c3;
+  z-index:2;
+}
+
+.cake-body{
+  width:190px;
+  height:82px;
+  margin-top:-14px;
+  background:#e9b5c1;
+  border-radius:0 0 22px 22px;
+  position:relative;
+  border-bottom:9px solid #d99daa;
+}
+
+.cake-body:before{
+  content:"";
+  position:absolute;
+  top:12px;
+  left:0;
+  right:0;
+  height:10px;
+  background:#fff3e6;
+}
+
+.cake-plate{
+  width:230px;
+  height:13px;
+  border-radius:50%;
+  background:#c7b28f;
+  margin-top:-2px;
+}
+
+.cake-instruction{
+  font-size:12px;
+  color:#758277;
+  margin:10px auto;
+}
+
+.party-message{
+  display:none;
+  padding:18px;
+  margin:20px auto 0;
+  background:#f8e8e7;
+  border-radius:16px;
+  color:#5c4a4d;
+  line-height:1.8;
+  font-family:Georgia,serif;
+  font-size:15px;
+  animation:fadeIn .5s ease;
+}
+
+.party-message.show{display:block}
+
+.confetti{
+  position:fixed;
+  top:-20px;
+  z-index:50;
+  width:9px;
+  height:15px;
+  pointer-events:none;
+  animation:confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall{
+  to{
+    transform:translateY(110vh) rotate(720deg);
+    opacity:0;
+  }
+}
+
+/* TOAST */
+
+.toast{
+  position:fixed;
+  z-index:60;
+  left:50%;
+  bottom:22px;
+  transform:translate(-50%,15px);
+  width:max-content;
+  max-width:calc(100% - 30px);
+  padding:12px 19px;
+  border-radius:30px;
+  background:var(--forest);
+  color:white;
+  font-size:12px;
+  text-align:center;
+  opacity:0;
+  pointer-events:none;
+  transition:.25s;
+}
+
+.toast.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:650px){
+
+  #forest{padding:0 11px 28px}
+
+  .header{padding:15px 2px}
+
+  .brand h2{font-size:14px}
+  .brand p{font-size:9px}
+
+  .intro{margin:27px auto 18px}
+  .intro p{font-size:12px}
+
+  .map{
+    height:570px;
+    border-radius:19px;
+  }
+
+  .tree{font-size:53px}
+  .t5{font-size:45px}
+
+  .friends{
+    top:44%;
+    gap:6px;
+  }
+
+  .friend span{font-size:34px}
+
+  .place{
+    min-width:77px;
+    padding:8px 6px;
+    gap:3px;
+  }
+
+  .place .icon{font-size:24px}
+  .place .name{font-size:8px}
+
+  .p-cabin{left:2%;top:12%}
+  .p-snoopy{right:2%;top:12%}
+  .p-garden{left:2%;top:58%}
+  .p-games{right:2%;top:58%}
+  .p-letters{left:8%;bottom:7%}
+  .p-party{right:8%;bottom:7%}
+
+  .path{
+    width:70%;
+    left:15%;
+  }
+
+  .modal-card{padding:33px 18px 24px}
+
+  .flower-grid{gap:7px}
+  .flower-btn{min-height:95px}
+  .flower-btn span{font-size:29px}
+
+  .memory-card{height:64px}
+}
+
+@media(max-width:370px){
+
+  .cast{gap:9px}
+
+  .cast-item{
+    width:76px;
+    height:76px;
+    font-size:43px;
+  }
+
+  .welcome-card h1{font-size:35px}
+
+  .map{height:550px}
+
+  .place{min-width:70px}
+  .place .name{font-size:7px}
+
+  .letter-grid{gap:7px}
+
+  .letter-btn{
+    font-size:11px;
+    padding:12px 7px;
+  }
+
+  .memory-grid{gap:5px}
+  .memory-card{height:55px;font-size:24px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow a"></div>
+<div class="glow b"></div>
+
+<main id="app">
+
+<!-- BIENVENIDA -->
+
+<section id="welcome" class="screen active">
+
+  <div class="deco d1">✿</div>
+  <div class="deco d2">✧</div>
+  <div class="deco d3">✦</div>
+
+  <div class="welcome-card">
+
+    <div class="kicker">UNA PEQUEÑA AVENTURA</div>
+
+    <div class="cast">
+      <div class="cast-item">👧🏻</div>
+      <div class="cast-item">🐻</div>
+      <div class="cast-item">🐶</div>
+    </div>
+
+    <p class="greeting">¡Hola, Ofelia!</p>
+
+    <h1>
+      El bosque tiene
+      <span>una sorpresa para ti</span>
+    </h1>
+
+    <p class="welcome-copy">
+      Masha y el Oso están preparando algo especial.
+      Parece que Snoopy encontró una pequeña aventura
+      entre los árboles.
+    </p>
+
+    <div class="snoopy-note">
+      <span class="paw">🐾</span>
+      <div>
+        <strong>¿Te animas a explorar?</strong>
+        <p>Hay rincones, juegos y algunas sorpresas escondidas.</p>
+      </div>
+    </div>
+
+    <button class="primary" id="start">
+      Explorar el bosque <span>→</span>
+    </button>
+
+    <p class="footnote">
+      Un pequeño detalle hecho con imaginación.
+    </p>
+
+  </div>
+</section>
+
+<!-- MAPA -->
+
+<section id="forest" class="screen">
+
+  <header class="header">
+
+    <div class="brand">
+      <div class="brand-icon">🌲</div>
+
+      <div>
+        <h2>El bosque de las sorpresas</h2>
+        <p>Una pequeña aventura para Margarita</p>
+      </div>
+    </div>
+
+    <button class="home" id="home" aria-label="Volver al inicio">
+      ⌂
+    </button>
+
+  </header>
+
+  <div class="intro">
+    <span class="eyebrow">¡BIENVENIDA!</span>
+    <h1>¿Por dónde empezamos?</h1>
+    <p>Elige un rincón para descubrir lo que hay preparado.</p>
+  </div>
+
+  <div class="map">
+
+    <div class="sun"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+
+    <div class="hill back"></div>
+    <div class="hill front"></div>
+    <div class="path"></div>
+
+    <div class="tree t1">🌲</div>
+    <div class="tree t2">🌳</div>
+    <div class="tree t3">🌲</div>
+    <div class="tree t4">🌳</div>
+    <div class="tree t5">🌲</div>
+
+    <div class="friends">
+
+      <div class="friend">
+        <span>👧🏻</span>
+        <small>Masha</small>
+      </div>
+
+      <div class="friend">
+        <span>🐻</span>
+        <small>Oso</small>
+      </div>
+
+      <div class="friend">
+        <span>🐶</span>
+        <small>Snoopy</small>
+      </div>
+
+    </div>
+
+    <button class="place p-cabin" data-place="cabin">
+      <span class="icon">🏡</span>
+      <span class="name">La cabaña</span>
+    </button>
+
+    <button class="place p-snoopy" data-place="snoopy">
+      <span class="icon">🐾</span>
+      <span class="name">Snoopy</span>
+    </button>
+
+    <button class="place p-garden" data-place="garden">
+      <span class="icon">🌷</span>
+      <span class="name">El jardín</span>
+    </button>
+
+    <button class="place p-games" data-place="games">
+      <span class="icon">🎮</span>
+      <span class="name">Los desafíos</span>
+    </button>
+
+    <button class="place p-letters" data-place="letters">
+
+      <svg viewBox="0 0 48 36" fill="none" aria-hidden="true">
+        <rect x="2" y="3" width="44" height="30" rx="5" fill="#E9B5C1"/>
+        <path d="M4 7L24 22L44 7" stroke="#9B6876" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M4 30L17 19M44 30L31 19" stroke="#9B6876" stroke-width="2"/>
+      </svg>
+
+      <span class="name">Las cartas</span>
+
+    </button>
+
+    <button class="place p-party" data-place="party">
+      <span class="icon">🎂</span>
+      <span class="name">La fiesta</span>
+    </button>
+
+    <span class="map-flower f1">🌼</span>
+    <span class="map-flower f2">🌸</span>
+    <span class="map-flower f3">🌻</span>
+
+  </div>
+
+  <div class="map-hint">
+    <span>✨</span>
+    Explora a tu ritmo. No hay ninguna prisa.
+  </div>
+
+</section>
+
+<!-- MODAL -->
+
+<div id="modal" class="modal" aria-hidden="true">
+
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+
+    <button class="close" id="close" aria-label="Cerrar">×</button>
+
+    <div id="modal-icon" class="modal-icon">🏡</div>
+
+    <span class="modal-label" id="modal-label">
+      UN RINCÓN DEL BOSQUE
+    </span>
+
+    <h2 id="modal-title">La cabaña</h2>
+
+    <div id="modal-content"></div>
+
+    <div class="modal-actions" id="modal-actions"></div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+(() => {
+
+  const $ = id => document.getElementById(id);
+
+  const welcome = $("welcome");
+  const forest = $("forest");
+  const modal = $("modal");
+  const content = $("modal-content");
+  const actions = $("modal-actions");
+
+  let toastTimer = null;
+  let reactionTimer = null;
+
+  /* CARTAS */
+
+  const letterData = [
+
+    [
+      "Para un día aburrido",
+      "Si hoy no hay mucho que hacer, aquí va una misión: busca algo rico para comer, pon una canción que te guste y date un ratito para descansar. No todos los días tienen que ser extraordinarios."
+    ],
+
+    [
+      "Un pequeño recordatorio",
+      "No hace falta tener todo resuelto ni destacar en todo. Cada quien avanza a su ritmo. A veces, seguir intentando y hacer lo mejor que se puede ya es bastante."
+    ],
+
+    [
+      "Misión improvisada",
+      "Tu misión de hoy: encontrar algo que te haga reír, probar algo diferente o darte un gusto sencillo. Si ninguna funciona, queda permitido repetir la misión mañana."
+    ],
+
+    [
+      "Predicciones del bosque",
+      "Las hojas dicen que próximamente te vas a reír por una tontería. También predicen que Snoopy probablemente se quede dormido en el momento menos oportuno. La precisión de estas predicciones no está garantizada."
+    ],
+
+    [
+      "Para cuando dudes",
+      "Cuando algo no salga como esperabas, no significa que no puedas hacerlo. Descansa si lo necesitas, vuelve a intentarlo cuando estés lista y no te compares tanto con los demás."
+    ],
+
+    [
+      "Para esta nueva etapa",
+      "Que esta nueva vuelta al sol venga con salud, tranquilidad, buenos momentos, aprendizajes y motivos sencillos para sonreír. Y que no falten las sorpresas agradables."
+    ]
+
+  ];
+
+  /* FLORES */
+
+  const flowerMessages = [
+
+    "A veces, un día tranquilo también puede ser un buen día.",
+
+    "No tienes que tener prisa: cada cosa llega a su tiempo.",
+
+    "Que nunca falten motivos pequeños para sonreír.",
+
+    "Descansar también cuenta como parte del camino.",
+
+    "Un error no borra todo lo que ya has aprendido.",
+
+    "Ojalá hoy encuentres algo bonito en lo sencillo."
+
+  ];
+
+  /* NAVEGACIÓN */
+
+  function showScreen(which){
+
+    welcome.classList.toggle("active",which==="welcome");
+
+    forest.classList.toggle("active",which==="forest");
+
+    closeModal();
+
+    window.scrollTo({
+      top:0,
+      behavior:"smooth"
+    });
+
+  }
+
+  /* VENTANAS */
+
+  function openModal(icon,title,label,html,buttons=[]){
+
+    $("modal-icon").textContent=icon;
+    $("modal-title").textContent=title;
+    $("modal-label").textContent=label;
+
+    content.innerHTML=html;
+
+    actions.replaceChildren();
+
+    buttons.forEach(({text,kind="secondary",action})=>{
+
+      const button=document.createElement("button");
+
+      button.className=kind;
+      button.textContent=text;
+
+      button.addEventListener("click",action);
+
+      actions.appendChild(button);
+
+    });
+
+    modal.classList.add("show");
+
+    modal.setAttribute("aria-hidden","false");
+
+    $("close").focus();
+
+  }
+
+  function closeModal(){
+
+    clearTimeout(reactionTimer);
+
+    modal.classList.remove("show");
+
+    modal.setAttribute("aria-hidden","true");
+
+  }
+
+  /* TOAST */
+
+  function notify(message){
+
+    clearTimeout(toastTimer);
+
+    $("toast").textContent=message;
+
+    $("toast").classList.add("show");
+
+    toastTimer=setTimeout(()=>{
+
+      $("toast").classList.remove("show");
+
+    },2800);
+
+  }
+
+  /* CABAÑA */
+
+  function cabin(){
+
+    const html=`
+
+      <div class="content-copy">
+
+        <p>
+          El Oso ha preparado un pequeño rincón
+          para dejarte este mensaje:
+        </p>
+
+        <p><strong>¡Feliz cumpleaños, Ofelia!</strong></p>
+
+        <p>
+          Espero que hoy puedas pasar un día tranquilo,
+          a tu manera. Sé que los cumpleaños no siempre
+          se sienten como antes y que no todos tienen
+          que ser perfectos ni estar llenos de planes.
+        </p>
+
+        <p>
+          Solo quería dejarte este detalle y desearte
+          cosas buenas: salud, tranquilidad, buenos
+          momentos y nuevas experiencias. Aunque apenas
+          estamos empezando a conocernos, me pareció
+          bonito preparar algo diferente para tu día.
+        </p>
+
+        <p>
+          No tienes que responder de ninguna manera
+          especial; simplemente disfrútalo si te saca
+          aunque sea una pequeña sonrisa.
+        </p>
+
+        <div class="signature">
+          — Un pequeño detalle de cumpleaños 🌷
+        </div>
+
+      </div>
+
+    `;
+
+    openModal(
+      "🏡",
+      "Un mensaje para ti",
+      "LA CABAÑA DEL OSO",
+      html,
+      [{text:"Volver al mapa",action:closeModal}]
+    );
+
+  }
+
+  /* SNOOPY */
+
+  function snoopy(){
+
+    const html=`
+
+      <div class="story-box">
+
+        <div class="snoopy-art">🐶 🎁</div>
+
+        <p>
+          Snoopy encontró una pequeña caja mientras
+          paseaba por el bosque. La abrió con curiosidad
+          y descubrió que estaba vacía…
+          ¡alguien olvidó poner la sorpresa!
+        </p>
+
+        <p>
+          Ahora está buscando pistas. Y como ya tiene
+          un lugar especial en este detalle, decidió
+          quedarse por aquí acompañando la aventura.
+        </p>
+
+        <p>
+          <strong>Dato importante:</strong>
+          este Snoopy también tiene un compañero
+          en el mundo real. 🧸
+        </p>
+
+      </div>
+
+    `;
+
+    openModal(
+      "🐾",
+      "La casita de Snoopy",
+      "SNOOPY ANDA POR AQUÍ",
+      html,
+      [{text:"Volver al mapa",action:closeModal}]
+    );
+
+  }
+
+  /* JARDÍN */
+
+  function garden(){
+
+    const flowers=["🌼","🌷","🌻","🌸","💐","🌺"];
+
+    const buttons=flowerMessages.map((message,index)=>`
+
+      <button class="flower-btn" data-flower="${index}">
+        <span>${flowers[index]}</span>
+        <small>Flor ${index+1}</small>
+      </button>
+
+    `).join("");
+
+    const html=`
+
+      <p>
+        Elige una flor para descubrir el pequeño
+        mensaje que guarda.
+      </p>
+
+      <div class="flower-grid">
+        ${buttons}
+      </div>
+
+      <p class="flower-message" id="flower-message">
+        🌱 Aquí aparecerá un mensaje.
+      </p>
+
+    `;
+
+    openModal(
+      "🌷",
+      "El jardín de las pequeñas cosas",
+      "MENSAJES ESCONDIDOS",
+      html,
+      [{text:"Volver al mapa",action:closeModal}]
+    );
+
+    content.querySelectorAll("[data-flower]").forEach(button=>{
+
+      button.addEventListener("click",()=>{
+
+        $("flower-message").textContent=
+          flowerMessages[Number(button.dataset.flower)];
+
+      });
+
+    });
+
+  }
+
+  /* CARTAS */
+
+  function letters(){
+
+    const envelope=`
+
+      <svg viewBox="0 0 48 36" fill="none" aria-hidden="true">
+
+        <rect x="2" y="3" width="44" height="30" rx="5" fill="#E9B5C1"/>
+
+        <path d="M4 7L24 22L44 7"
+          stroke="#9B6876"
+          stroke-width="2.5"
+          stroke-linecap="round"/>
+
+        <path d="M4 30L17 19M44 30L31 19"
+          stroke="#9B6876"
+          stroke-width="2"/>
+
+      </svg>
+
+    `;
+
+    const cards=letterData.map((item,index)=>`
+
+      <button class="letter-btn" data-letter="${index}">
+        ${envelope}
+        ${item[0]}
+      </button>
+
+    `).join("");
+
+    const html=`
+
+      <svg class="letter-main-icon"
+        viewBox="0 0 48 36"
+        fill="none">
+
+        <rect x="2" y="3" width="44" height="30" rx="5" fill="#E9B5C1"/>
+
+        <path d="M4 7L24 22L44 7"
+          stroke="#9B6876"
+          stroke-width="2.5"
+          stroke-linecap="round"/>
+
+      </svg>
+
+      <p>
+        Hay seis sobres guardados aquí.
+        Puedes abrirlos en el orden que quieras.
+      </p>
+
+      <div class="letter-grid">
+        ${cards}
+      </div>
+
+    `;
+
+    openModal(
+      "✉️",
+      "La casa de las cartas",
+      "SEIS SOBRES PARA DESCUBRIR",
+      html,
+      [{text:"Volver al mapa",action:closeModal}]
+    );
+
+    content.querySelectorAll("[data-letter]").forEach(button=>{
+
+      button.addEventListener("click",()=>{
+
+        showLetter(Number(button.dataset.letter));
+
+      });
+
+    });
+
+  }
+
+  function showLetter(index){
+
+    const [title,message]=letterData[index];
+
+    content.innerHTML=`
+
+      <div class="letter-body">
+
+        <strong>${title}</strong>
+
+        <p>${message}</p>
+
+        <button class="back-link" id="letters-back">
+          ← Volver a los sobres
+        </button>
+
+      </div>
+
+    `;
+
+    $("modal-title").textContent=title;
+
+    $("letters-back").addEventListener("click",letters);
+
+  }
+
+  /* DESAFÍOS */
+
+  function games(){
+
+    const html=`
+
+      <p>
+        Masha encontró tres actividades.
+        Elige una y comprueba qué tan buena es tu suerte.
+      </p>
+
+      <div class="game-menu">
+
+        <button class="game-card" data-game="memory">
+          <span>🧠</span>
+          <strong>Memoria</strong>
+          <small>Encuentra las parejas.</small>
+        </button>
+
+        <button class="game-card" data-game="quiz">
+          <span>❓</span>
+          <strong>Preguntas</strong>
+          <small>Un pequeño cuestionario.</small>
+        </button>
+
+        <button class="game-card" data-game="reaction">
+          <span>⚡</span>
+          <strong>Rapidez</strong>
+          <small>Reacciona a tiempo.</small>
+        </button>
+
+        <button class="game-card" data-game="random">
+          <span>🎲</span>
+          <strong>Azar</strong>
+          <small>Una misión improvisada.</small>
+        </button>
+
+      </div>
+
+      <p class="game-feedback">
+        No hay puntos que perder. Lo importante es divertirse.
+      </p>
+
+    `;
+
+    openModal(
+      "🎮",
+      "Los desafíos del bosque",
+      "ZONA DE JUEGOS",
+      html,
+      [{text:"Volver al mapa",action:closeModal}]
+    );
+
+    content.querySelectorAll("[data-game]").forEach(button=>{
+
+      button.addEventListener("click",()=>{
+
+        const game=button.dataset.game;
+
+        if(game==="memory")memoryGame();
+        if(game==="quiz")quizGame();
+        if(game==="reaction")reactionGame();
+        if(game==="random")randomGame();
+
+      });
+
+    });
+
+  }
+
+  /* JUEGO DE MEMORIA */
+
+  function memoryGame(){
+
+    const symbols=["🌸","🐻","🐶","🌷","🍓","🌼","🌸","🐻","🐶","🌷","🍓","🌼"];
+
+    const shuffled=[...symbols].sort(()=>Math.random()-.5);
+
+    let first=null;
+    let second=null;
+    let locked=false;
+    let matches=0;
+
+    const html=`
+
+      <p>Encuentra las seis parejas. ¡Vamos a probar esa memoria!</p>
+
+      <div class="game-info" id="memory-status">
+        Parejas encontradas: 0 de 6
+      </div>
+
+      <div class="memory-grid" id="memory-grid">
+
+        ${shuffled.map((symbol,index)=>`
+
+          <button class="memory-card" data-index="${index}">
+            ?
+          </button>
+
+        `).join("")}
+
+      </div>
+
+      <div class="game-feedback" id="memory-feedback">
+        Busca dos cartas iguales.
+      </div>
+
+    `;
+
+    openModal(
+      "🧠",
+      "El juego de la memoria",
+      "ENCUENTRA LAS PAREJAS",
+      html,
+      [
+        {text:"Volver a desafíos",action:games},
+        {text:"Reiniciar",action:memoryGame}
+      ]
+    );
+
+    const cards=content.querySelectorAll(".memory-card");
+
+    cards.forEach(card=>{
+
+      card.addEventListener("click",()=>{
+
+        if(locked || card.disabled)return;
+
+        const index=Number(card.dataset.index);
+
+        card.textContent=shuffled[index];
+
+        if(!first){
+
+          first=card;
+          return;
+
+        }
+
+        second=card;
+        locked=true;
+
+        if(
+          shuffled[Number(first.dataset.index)]===
+          shuffled[Number(second.dataset.index)]
+        ){
+
+          first.classList.add("matched");
+          second.classList.add("matched");
+
+          first.disabled=true;
+          second.disabled=true;
+
+          matches++;
+
+          $("memory-status").textContent=
+            `Parejas encontradas: ${matches} de 6`;
+
+          first=null;
+          second=null;
+          locked=false;
+
+          if(matches===6){
+
+            $("memory-feedback").textContent=
+              "¡Lo lograste! Todas las parejas están encontradas. 🌷";
+
+            notify("¡Memoria completada!");
+
+          }else{
+
+            $("memory-feedback").textContent=
+              "¡Bien! Encontraste una pareja.";
+
+          }
+
+        }else{
+
+          setTimeout(()=>{
+
+            first.textContent="?";
+            second.textContent="?";
+
+            first=null;
+            second=null;
+            locked=false;
+
+          },750);
+
+        }
+
+      });
+
+    });
+
+  }
+
+  /* CUESTIONARIO */
+
+  function quizGame(){
+
+    const questions=[
+
+      {
+        q:"¿Cuál de estos animales es conocido por dormir mucho?",
+        options:["🐶 Perro","🐻 Oso","🦊 Zorro"],
+        answer:1
+      },
+
+      {
+        q:"¿Qué necesita una planta para crecer?",
+        options:["Agua y luz","Chocolate","Zapatos"],
+        answer:0
+      },
+
+      {
+        q:"¿Cuál de estos es un día especial de cumpleaños?",
+        options:["Día del pastel","Día del lunes","Día de las piedras"],
+        answer:0
+      },
+
+      {
+        q:"¿Qué personaje suele acompañar a Charlie Brown?",
+        options:["Snoopy","Garfield","Doraemon"],
+        answer:0
+      }
+
+    ];
+
+    let current=0;
+    let score=0;
+
+    function renderQuestion(){
+
+      const question=questions[current];
+
+      content.innerHTML=`
+
+        <div class="game-info">
+          Pregunta ${current+1} de ${questions.length}
+        </div>
+
+        <h3>${question.q}</h3>
+
+        <div class="quiz-options">
+
+          ${question.options.map((option,index)=>`
+
+            <button class="quiz-option" data-answer="${index}">
+              ${option}
+            </button>
+
+          `).join("")}
+
+        </div>
+
+        <div class="game-feedback" id="quiz-feedback">
+          Selecciona una respuesta.
+        </div>
+
+      `;
+
+      content.querySelectorAll("[data-answer]").forEach(button=>{
+
+        button.addEventListener("click",()=>{
+
+          const answer=Number(button.dataset.answer);
+
+          content.querySelectorAll(".quiz-option").forEach(option=>{
+
+            option.disabled=true;
+
+          });
+
+          if(answer===question.answer){
+
+            score++;
+
+            button.classList.add("correct");
+
+            $("quiz-feedback").textContent="¡Correcto! 🌷";
+
+          }else{
+
+            button.classList.add("wrong");
+
+            content.querySelectorAll(".quiz-option").forEach(option=>{
+
+              if(Number(option.dataset.answer)===question.answer){
+                option.classList.add("correct");
+              }
+
+            });
+
+            $("quiz-feedback").textContent=
+              "¡Casi! La respuesta correcta está marcada en verde.";
+
+          }
+
+          const next=document.createElement("button");
+
+          next.className="primary";
+          next.style.marginTop="15px";
+
+          next.textContent=
+            current===questions.length-1
+            ?"Ver resultado"
+            :"Siguiente pregunta →";
+
+          next.addEventListener("click",()=>{
+
+            current++;
+
+            if(current<questions.length){
+
+              renderQuestion();
+
+            }else{
+
+              showQuizResult();
+
+            }
+
+          });
+
+          content.appendChild(next);
+
+        });
+
+      });
+
+    }
+
+    function showQuizResult(){
+
+      content.innerHTML=`
+
+        <div style="font-size:55px">🏆</div>
+
+        <h3>¡Terminaste el cuestionario!</h3>
+
+        <p>
+          Respuestas correctas:
+          <strong>${score} de ${questions.length}</strong>
+        </p>
+
+        <div class="game-feedback">
+          ${score===questions.length
+            ?"¡Todas correctas! Parece que prestaste atención."
+            :"¡Buen intento! Lo importante era participar."}
+        </div>
+
+        <button class="primary" id="quiz-again" style="margin-top:18px">
+          Jugar otra vez
+        </button>
+
+      `;
+
+      $("quiz-again").addEventListener("click",quizGame);
+
+    }
+
+    renderQuestion();
+
+  }
+
+  /* PRUEBA DE RAPIDEZ */
+
+  function reactionGame(){
+
+    let started=false;
+    let startTime=0;
+    let attempts=0;
+    let best=null;
+
+    const html=`
+
+      <p>
+        Espera a que aparezca el círculo rosado.
+        Cuando lo veas, presiónalo lo más rápido que puedas.
+      </p>
+
+      <div class="game-info">
+        Intentos: <span id="reaction-attempts">0</span>
+        · Mejor tiempo: <span id="reaction-best">--</span>
+      </div>
+
+      <div class="reaction-zone">
+
+        <button class="reaction-target" id="reaction-target">
+          ⏳
+        </button>
+
+      </div>
+
+      <div class="game-feedback" id="reaction-feedback">
+        Presiona el botón para comenzar.
+      </div>
+
+      <button class="secondary" id="reaction-start">
+        Comenzar prueba
+      </button>
+
+    `;
+
+    openModal(
+      "⚡",
+      "Prueba de rapidez",
+      "¿QUÉ TAN RÁPIDA ERES?",
+      html,
+      [{text:"Volver a desafíos",action:games}]
+    );
+
+    const target=$("reaction-target");
+
+    target.disabled=true;
+
+    $("reaction-start").addEventListener("click",()=>{
+
+      clearTimeout(reactionTimer);
+
+      started=false;
+
+      target.disabled=true;
+      target.textContent="⏳";
+
+      $("reaction-feedback").textContent=
+        "Espera... todavía no presiones.";
+
+      const delay=1500+Math.random()*2500;
+
+      reactionTimer=setTimeout(()=>{
+
+        started=true;
+
+        startTime=performance.now();
+
+        target.disabled=false;
+        target.textContent="🌸";
+
+        $("reaction-feedback").textContent=
+          "¡AHORA! Presiona el círculo.";
+
+      },delay);
+
+    });
+
+    target.addEventListener("click",()=>{
+
+      if(!started)return;
+
+      const elapsed=Math.round(performance.now()-startTime);
+
+      started=false;
+
+      attempts++;
+
+      if(best===null || elapsed<best){
+        best=elapsed;
+      }
+
+      target.disabled=true;
+      target.textContent="✨";
+
+      $("reaction-attempts").textContent=attempts;
+      $("reaction-best").textContent=best+" ms";
+
+      $("reaction-feedback").textContent=
+        `Tu tiempo fue de ${elapsed} milisegundos.`;
+
+    });
+
+  }
+
+  /* MISIÓN IMPROVISADA */
+
+  function randomGame(){
+
+    const missions=[
+
+      "Busca algo de color verde cerca de ti. 🌿",
+
+      "Piensa en una canción que siempre te haga sonreír. 🎵",
+
+      "Intenta decir tres nombres de flores en cinco segundos. 🌷",
+
+      "Haz una expresión divertida durante tres segundos. 😄",
+
+      "Encuentra un objeto que tenga tu color favorito. 🎨",
+
+      "Recuerda una película que te haya gustado mucho. 🎬",
+
+      "Inventa un nombre gracioso para el Oso. 🐻",
+
+      "Tómate un momento para descansar. ☁️"
+
+    ];
+
+    const html=`
+
+      <div style="font-size:55px;margin:15px">🎲</div>
+
+      <p>Presiona el botón para recibir una misión sorpresa.</p>
+
+      <div class="game-feedback" id="random-mission">
+        Tu misión aparecerá aquí.
+      </div>
+
+      <button class="primary" id="random-button" style="margin-top:18px">
+        Descubrir misión
+      </button>
+
+    `;
+
+    openModal(
+      "🎲",
+      "La caja de las misiones",
+      "UNA MISIÓN IMPROVISADA",
+      html,
+      [{text:"Volver a desafíos",action:games}]
+    );
+
+    $("random-button").addEventListener("click",()=>{
+
+      const mission=missions[
+        Math.floor(Math.random()*missions.length)
+      ];
+
+      $("random-mission").textContent=mission;
+
+    });
+
+  }
+
+  /* FIESTA */
+
+  function party(){
+
+    const html=`
+
+      <div class="party-intro">
+
+        <p>
+          Después de recorrer el bosque, Masha y el Oso
+          han preparado una pequeña celebración.
+        </p>
+
+        <p>
+          Pero hay algo que falta...
+          ¡Las velas todavía están encendidas!
+        </p>
+
+      </div>
+
+      <div class="cake-stage">
+
+        <div class="candles">
+
+          <div class="candle" data-candle="0">
+            <div class="flame"></div>
+          </div>
+
+          <div class="candle" data-candle="1">
+            <div class="flame"></div>
+          </div>
+
+          <div class="candle" data-candle="2">
+            <div class="flame"></div>
+          </div>
+
+        </div>
+
+        <div class="cake-top"></div>
+        <div class="cake-body"></div>
+        <div class="cake-plate"></div>
+
+      </div>
+
+      <p class="cake-instruction" id="cake-instruction">
+        Toca cada vela para apagarla.
+      </p>
+
+      <div class="party-message" id="party-message">
+
+        <div style="font-size:38px">🎉🎂🌷</div>
+
+        <h3>¡Feliz cumpleaños, Ofelia Margarita!</h3>
+
+        <p>
+          Espero que esta nueva etapa venga acompañada
+          de salud, tranquilidad, aprendizajes y muchos
+          momentos que valga la pena recordar.
+        </p>
+
+        <p>
+          Que nunca te falten motivos para sonreír,
+          personas que te aprecien y oportunidades
+          para seguir creciendo.
+        </p>
+
+        <p>
+          Gracias por permitirme conocerte un poquito
+          durante este tiempo. Quería preparar algo
+          diferente para tu cumpleaños y espero que
+          esta pequeña aventura te haya sacado una sonrisa.
+        </p>
+
+        <p>
+          Disfruta mucho tu día. ¡Que tengas un bonito
+          cumpleaños! 🌷
+        </p>
+
+        <div class="signature">
+          Un pequeño detalle hecho con cariño.
+        </div>
+
+      </div>
+
+    `;
+
+    openModal(
+      "🎂",
+      "La fiesta del bosque",
+      "UNA CELEBRACIÓN ESPECIAL",
+      html,
+      [{text:"Volver al mapa",action:closeModal}]
+    );
+
+    let candlesOff=0;
+
+    content.querySelectorAll(".candle").forEach(candle=>{
+
+      candle.addEventListener("click",()=>{
+
+        if(candle.classList.contains("off"))return;
+
+        candle.classList.add("off");
+
+        candlesOff++;
+
+        if(candlesOff===3){
+
+          $("cake-instruction").textContent=
+            "¡Todas las velas están apagadas!";
+
+          $("party-message").classList.add("show");
+
+          createConfetti();
+
+          notify("¡Feliz cumpleaños, Ofelia Margarita!");
+
+        }else{
+
+          $("cake-instruction").textContent=
+            `Faltan ${3-candlesOff} velas por apagar.`;
+
+        }
+
+      });
+
+    });
+
+  }
+
+  /* CONFETI */
+
+  function createConfetti(){
+
+    const symbols=["✦","✧","🌸","✨","•"];
+
+    for(let i=0;i<65;i++){
+
+      const piece=document.createElement("div");
+
+      piece.className="confetti";
+
+      piece.textContent=
+        symbols[Math.floor(Math.random()*symbols.length)];
+
+      piece.style.left=Math.random()*100+"vw";
+
+      piece.style.animationDuration=
+        (2+Math.random()*2)+"s";
+
+      piece.style.animationDelay=
+        Math.random()*.8+"s";
+
+      piece.style.fontSize=
+        (10+Math.random()*13)+"px";
+
+      document.body.appendChild(piece);
+
+      setTimeout(()=>piece.remove(),4500);
+
+    }
+
+  }
+
+  /* LUGARES */
+
+  function place(key){
+
+    if(key==="cabin")return cabin();
+
+    if(key==="snoopy")return snoopy();
+
+    if(key==="garden")return garden();
+
+    if(key==="letters")return letters();
+
+    if(key==="games")return games();
+
+    if(key==="party")return party();
+
+  }
+
+  /* EVENTOS */
+
+  $("start").addEventListener("click",()=>{
+
+    showScreen("forest");
+
+    notify("¡La aventura comienza!");
+
+  });
+
+  $("home").addEventListener("click",()=>{
+
+    showScreen("welcome");
+
+  });
+
+  document.querySelectorAll("[data-place]").forEach(button=>{
+
+    button.addEventListener("click",()=>{
+
+      place(button.dataset.place);
+
+    });
+
+  });
+
+  $("close").addEventListener("click",closeModal);
+
+  modal.addEventListener("click",event=>{
+
+    if(event.target===modal){
+      closeModal();
+    }
+
+  });
+
+  document.addEventListener("keydown",event=>{
+
+    if(event.key==="Escape"){
+      closeModal();
+    }
+
+  });
+
+  console.log("Aventura de Ofelia lista.");
+
+})();
+</script>
+
+</body>
+</html>
